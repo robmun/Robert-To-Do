@@ -2,7 +2,7 @@
    Bewaart de app zodat hij ook zonder internet opent.
    Pas CACHE aan bij elke nieuwe versie van de app.
    Raakt alleen eigen caches aan: To Do Jassie draait op hetzelfde webadres. */
-const CACHE = "todo-robert-26.12.5";
+const CACHE = "todo-robert-26.12.6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "favicon.png", "icon-192.png", "icon-512.png"];
 const FIREBASE = ["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"];
 const EXTERN = ["www.gstatic.com", "fonts.googleapis.com", "fonts.gstatic.com"];

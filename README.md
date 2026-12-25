@@ -22,6 +22,7 @@ Persoonlijke to-do-lijst. Een webapp op GitHub Pages die de lijst bewaart in Fir
    4. **Projectinstellingen → Algemeen → Jouw apps** → webapp (`</>`) toevoegen, zonder Hosting. Zet de `firebaseConfig` die je krijgt in `index.html` bij `FIREBASE_CONFIG`. Die gegevens zijn niet geheim.
 2. **GitHub**: **Settings → Pages** → *Deploy from a branch*, branch **main**, map **/(root)** → **Save**.
 3. **iPhone**: open `https://robmun.github.io/Robert-To-Do/#k=<code>` in Safari → Deel-icoon → **Zet op beginscherm**. Het icoon bewaart de volledige link, dus de code hoeft niet ingevuld te worden. Vraagt de app er toch om, plak hem dan één keer.
+4. **Windows**: open dezelfde link in Edge of Chrome en kies **App installeren**. Vanaf 900 pixels breed met een muis krijgt de app een eigen weergave: details naast de lijst, afvinken met het rondje en de sneltoetsen `N`, `↑`, `↓` en `Esc`.
 
 ## Goed om te weten
 

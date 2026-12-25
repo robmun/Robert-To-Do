@@ -160,10 +160,70 @@ summary{cursor:pointer;font-weight:600}
 .log time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
 .versions{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 .status{font-size:12.5px;color:var(--muted)}
-@media (prefers-reduced-motion:no-preference){.note-card{animation:drop .25s ease-out}@keyframes drop{from{transform:translateY(-12px);opacity:0}}}
 .toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:20}
 .readonly .fab,.readonly .handle,.readonly .edit-only{display:none!important}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+
+/* ===== Groot scherm met muis (Windows e.d.): lijst links, details vast rechts. De telefoonweergave hierboven blijft gelijk. ===== */
+.d-only,.chk,.tj,#dempty{display:none}
+@media (min-width:900px) and (any-pointer:fine){
+  .d-only{display:revert}
+  .m-only,#add{display:none}
+  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);column-gap:32px;align-items:start;max-width:1280px;margin:0 auto;padding:32px 40px 48px}
+  .wrap{max-width:none;margin:0;width:100%;gap:18px}
+  .gate{grid-column:1/-1;width:420px}
+  h1{font-size:32px}
+  .today{font-size:15px}
+  .bar{font-size:14.5px;gap:8px;--h:40px}
+  .bar .tabs button{padding:0 16px}
+  .bar .new{display:inline-flex;padding:0 18px}
+  .btn,.tabs button,.resort,.chk{transition:background-color .12s,border-color .12s,color .12s}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.danger:hover{background:var(--warn-soft);border-color:var(--warn)}
+  .tabs button:not([aria-pressed="true"]):hover{color:var(--ink);background:var(--bg)}
+  .resort{margin:0 0 0 auto}
+  .resort:hover{text-decoration:underline}
+  /* regels: alles op één lijn, met een rondje om af te vinken */
+  .task{gap:14px;padding-left:18px;min-height:52px}
+  .task.is-done{padding-right:18px}
+  .task+.task::before{left:54px}
+  .task:hover{background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+  .task.sel{background:var(--accent-soft)}
+  .task:focus-visible{outline-offset:-2px}
+  .task .title,.task.has-meta .title{padding-block:14px}
+  .num{display:none}
+  .chk{display:grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:1.8px solid var(--muted);border-radius:50%;background:none;color:transparent;cursor:pointer}
+  .chk:hover{border-color:var(--accent);color:var(--accent)}
+  .is-done .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tj{display:block;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+  .metar{position:static;flex:none;font-size:13px;gap:14px}
+  .handle{opacity:.35}
+  .task:hover .handle{opacity:.8}
+  /* details: vast paneel in plaats van een blad onderin */
+  #detailbg,#dempty{grid-column:2;position:sticky;top:32px}
+  #detailbg{inset:auto;top:32px;background:none;display:block;z-index:1}
+  #detailbg .sheet{animation:none;border:1px solid var(--line);border-radius:var(--r);padding:22px;gap:16px;max-height:calc(100vh - 80px)}
+  #dempty{display:block;border:1px dashed var(--line);border-radius:var(--r);padding:28px 24px;color:var(--muted)}
+  #dempty p{margin:0 0 14px}
+  #dempty dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px}
+  #dempty dd{margin:0}
+  kbd{font:600 12.5px/1 var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 7px}
+  #detailbg:not([hidden])~#dempty,#gate:not([hidden])~#dempty{display:none}
+  /* formulier en delen: venster in het midden */
+  #sheetbg,#sharebg{align-items:center;padding:24px}
+  #sheetbg .sheet,#sharebg .sheet{max-width:560px;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgb(0 0 0 / .3)}
+}
+/* half venster of kleine laptop: smaller paneel en minder gegevens per regel */
+@media (min-width:900px) and (max-width:1149px) and (any-pointer:fine){
+  body{grid-template-columns:minmax(0,1fr) 340px;column-gap:20px;padding:24px 24px 40px}
+  .bar .tabs button{padding:0 11px}
+  .bar .new{padding:0 14px}
+  .tj{display:none}
+  #detailbg,#dempty{top:24px}
+  #detailbg .sheet{padding:18px;max-height:calc(100vh - 48px)}
+}
 </style>
 </head>
 <body>
@@ -190,6 +250,7 @@ summary{cursor:pointer;font-weight:600}
       <button type="button" data-f="klaar" aria-pressed="false">Done<span class="count" id="c-klaar"></span></button>
     </div>
     <span class="spacer"></span>
+    <button type="button" class="btn primary new d-only" id="add2" title="Nieuwe actie (N)">+ Nieuwe actie</button>
     <a class="btn iconbtn" id="cal" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener" aria-label="Google Agenda" title="Google Agenda"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a>
     <button type="button" class="btn iconbtn" id="sharelist" aria-label="Lijst delen" title="Lijst delen"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/><path d="M12 3v11"/><path d="M8.5 6.5 12 3l3.5 3.5"/></svg></button>
   </div>
@@ -197,15 +258,16 @@ summary{cursor:pointer;font-weight:600}
   <p class="offline" id="offline" hidden>Offline · wijzigingen worden bewaard en verstuurd zodra je weer verbinding hebt</p>
   <div class="tip" id="tip" hidden>
     <ul>
-      <li>Tik op een actie voor alle details</li>
-      <li>Veeg naar links om hem op Done te zetten</li>
-      <li>Houd vast (of pak ⋮⋮) en sleep: bovenaan is het belangrijkst</li>
+      <li><span class="m-only">Tik</span><span class="d-only">Klik</span> op een actie voor alle details</li>
+      <li class="m-only">Veeg naar links om hem op Done te zetten</li>
+      <li class="d-only">Klik op het rondje om hem op Done te zetten</li>
+      <li><span class="m-only">Houd vast (of pak ⋮⋮) en sleep</span><span class="d-only">Pak ⋮⋮ en sleep</span>: bovenaan is het belangrijkst</li>
     </ul>
     <button type="button" class="btn" id="tip-ok">Begrepen</button>
   </div>
   <ul class="list" id="list"></ul>
   <button type="button" class="resort" id="resort" hidden>Sorteer op deadline</button>
-  <div class="empty" id="empty">Nog geen acties. Tik op de blauwe <b>+</b> rechtsonder om de eerste toe te voegen.</div>
+  <div class="empty" id="empty">Nog geen acties. <span class="m-only">Tik op de blauwe <b>+</b> rechtsonder</span><span class="d-only">Klik op <b>+ Nieuwe actie</b></span> om de eerste toe te voegen.</div>
 
   <div id="extra" hidden style="display:flex;flex-direction:column;gap:10px">
   <details id="hist"><summary>Geschiedenis</summary><ul class="log" id="log"><li class="status">Nog geen wijzigingen.</li></ul></details>
@@ -256,6 +318,10 @@ summary{cursor:pointer;font-weight:600}
     </div>
   </div>
 </div>
+<aside id="dempty">
+  <p>Kies een actie om de details en notities te zien.</p>
+  <dl><dt><kbd>N</kbd></dt><dd>Nieuwe actie</dd><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Door de lijst lopen</dd><dt><kbd>Esc</kbd></dt><dd>Sluiten</dd></dl>
+</aside>
 <div class="sheet-bg" id="sharebg" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
     <div class="dhead"><h3 id="s-title">Delen</h3><button type="button" class="btn close" id="s-close" aria-label="Sluiten">✕</button></div>
@@ -284,8 +350,9 @@ const FIREBASE_CONFIG = {
 </script>
 <script>
 /* Versienummer: JJ.MM.N  (jaar . maand . zoveelste versie in die maand), bijv. 26.10.2 */
-const APP_VERSION = "26.12.3";
+const APP_VERSION = "26.12.4";
 const VERSIONS = [
+  ["26.12.4","25 dec 2026","Eigen weergave voor grote schermen: details naast de lijst, afvinken met de muis en sneltoetsen."],
   ["26.12.3","25 dec 2026","Het icoon op het iPhone-beginscherm onthoudt je code."],
   ["26.12.2","25 dec 2026","Nieuw icoon en nieuwe titel: Robert To do."],
   ["26.12.1","25 dec 2026","Eerste persoonlijke versie, gebaseerd op To Do Jassie 26.10.8: één gebruiker, geen meldingen, notities per actie."]
@@ -357,12 +424,12 @@ function render(){
   $("tip").hidden = tipSeen || filter==="klaar" || rows.length<1 || !canWrite;
   $("resort").hidden = filter==="klaar" || rows.length<2 || !canWrite;
   $("empty").hidden = rows.length>0;
-  if(!rows.length) $("empty").innerHTML = tasks.length? (filter==="klaar"?"Nog niets done.":"Alles is afgehandeld. Mooi werk!") : "Nog geen acties. Tik op de blauwe <b>+</b> rechtsonder om de eerste toe te voegen.";
+  if(!rows.length) $("empty").innerHTML = tasks.length? (filter==="klaar"?"Nog niets done.":"Alles is afgehandeld. Mooi werk!") : "Nog geen acties. <span class='m-only'>Tik op de blauwe <b>+</b> rechtsonder</span><span class='d-only'>Klik op <b>+ Nieuwe actie</b></span> om de eerste toe te voegen.";
   $("list").innerHTML = rows.map((t,i)=>{
     const isLate=!t.klaar && t.deadline && t.deadline<t0;
     const isSoon=!t.klaar && t.deadline && !isLate && t.deadline<=addDays(t0,1);
-    return `<li class="task ${t.klaar?"is-done":""} ${isLate?"late":""} ${isSoon?"soon":""} ${(!t.klaar && t.deadline) || ccount(t.id) ? "has-meta":""}" data-id="${t.id}" tabindex="0" role="button" aria-label="${i+1}. ${esc(t.actie)}${isLate?" (te laat)":""}">
-      <span class="num">${i+1}</span><span class="title">${esc(t.actie)}</span>
+    return `<li class="task ${t.id===shown?"sel":""} ${t.klaar?"is-done":""} ${isLate?"late":""} ${isSoon?"soon":""} ${(!t.klaar && t.deadline) || ccount(t.id) ? "has-meta":""}" data-id="${t.id}" tabindex="0" role="button" aria-label="${i+1}. ${esc(t.actie)}${isLate?" (te laat)":""}">
+      <button class="chk" type="button" aria-label="${t.klaar?"Terug naar Open":"Op Done zetten"}" title="${t.klaar?"Terug naar Open":"Op Done zetten"}"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></button><span class="num">${i+1}</span><span class="title">${esc(t.actie)}</span>${t.tijd&&!t.klaar?`<span class="tj">${fmtTijd(t.tijd)}</span>`:""}
       ${(!t.klaar && t.deadline) || ccount(t.id) ? `<span class="metar">${ccount(t.id)?`<span class="cc" aria-label="${ccount(t.id)} notities"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>${ccount(t.id)}</span>`:""}${!t.klaar && t.deadline?`<span class="dl">deadline: ${kort(t.deadline)}</span>`:""}</span>`:""}
       ${t.klaar?"":`<button class="handle" type="button" aria-label="Versleep om de prioriteit te veranderen"><svg viewBox="0 0 12 18" width="12" height="18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button>`}
     </li>`;}).join("");
@@ -390,17 +457,20 @@ function showDetail(t){
     `<button type="button" class="btn edit-only" data-d="edit">Wijzigen</button>`+
     (t.deadline&&!t.klaar?`<a class="btn" href="${calLink(t)}" target="_blank" rel="noopener">Zet in agenda</a>`:"")+
     `<button type="button" class="btn iconbtn" data-d="share" aria-label="Actie delen" title="Actie delen"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/><path d="M12 3v11"/><path d="M8.5 6.5 12 3l3.5 3.5"/></svg></button>`;
-  $("detailbg").hidden=false;
+  $("detailbg").hidden=false; markSel();
 }
-function closeDetail(){ shown=null; $("detailbg").hidden=true; }
+function closeDetail(){ shown=null; $("detailbg").hidden=true; markSel(); }
+/* groot scherm: gekozen regel oplichten; moet gelijk zijn aan de @media-regel in de CSS */
+const groot=matchMedia("(min-width:900px) and (any-pointer:fine)");
+function markSel(){ for(const li of $("list").children) li.classList.toggle("sel", !!shown && li.dataset.id===shown); }
 $("d-close").onclick=closeDetail;
 $("detailbg").addEventListener("click",e=>{ if(e.target===$("detailbg")) closeDetail(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("sheetbg").hidden) closeSheet(); else if(!$("sharebg").hidden) closeShare(); else closeDetail(); } });
 $("d-actions").addEventListener("click",async e=>{
   const b=e.target.closest("[data-d]"); if(!b) return;
   const t=tasks.find(x=>x.id===shown); if(!t) return;
-  if(b.dataset.d==="edit"){ closeDetail(); openSheet(t); }
-  if(b.dataset.d==="share"){ closeDetail(); openShare("Actie delen", taskText(t)); }
+  if(b.dataset.d==="edit"){ if(!groot.matches) closeDetail(); openSheet(t); }
+  if(b.dataset.d==="share"){ if(!groot.matches) closeDetail(); openShare("Actie delen", taskText(t)); }
   if(b.dataset.d==="toggle"){ closeDetail(); await toggleDone(t); }
 });
 async function toggleDone(t){
@@ -412,7 +482,7 @@ async function toggleDone(t){
 
 document.querySelector(".tabs").addEventListener("click",e=>{
   const b=e.target.closest("button[data-f]"); if(!b) return;
-  filter=b.dataset.f; store.set("filter",filter);
+  filter=b.dataset.f; store.set("filter",filter); closeDetail();
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   render();
 });
@@ -421,7 +491,21 @@ document.querySelector(".tabs").addEventListener("click",e=>{
 $("list").addEventListener("click",e=>{
   if(e.target.closest(".handle") || suppressClick){ suppressClick=false; return; }
   const li=e.target.closest(".task"); if(!li) return;
-  const t=tasks.find(x=>x.id===li.dataset.id); if(t) showDetail(t);
+  const t=tasks.find(x=>x.id===li.dataset.id); if(!t) return;
+  if(e.target.closest(".chk")){ if(shown===t.id) closeDetail(); toggleDone(t); return; }
+  showDetail(t);
+});
+/* sneltoetsen op een groot scherm: N = nieuw, pijltjes = door de lijst */
+document.addEventListener("keydown",e=>{
+  if(!groot.matches || !db || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,textarea,select") || !$("sheetbg").hidden || !$("sharebg").hidden) return;
+  if(e.key==="n"||e.key==="N"){ e.preventDefault(); openSheet(null); return; }
+  if(e.key!=="ArrowDown" && e.key!=="ArrowUp") return;
+  const rows=[...$("list").children]; if(!rows.length) return;
+  e.preventDefault();
+  const nu=rows.findIndex(x=>x.dataset.id===shown), stap=e.key==="ArrowDown"?1:-1;
+  const li=rows[nu<0 ? (stap>0?0:rows.length-1) : Math.max(0,Math.min(rows.length-1,nu+stap))];
+  const t=tasks.find(x=>x.id===li.dataset.id); if(!t) return;
+  showDetail(t); li.focus();
 });
 $("list").addEventListener("keydown",e=>{
   const li=e.target.closest(".task"); if(!li || e.target!==li) return;
@@ -700,7 +784,7 @@ function openSheet(t){
   setTimeout(()=>$("f-actie").focus(),50);
 }
 const closeSheet=()=>{ $("sheetbg").hidden=true; editing=null; };
-$("add").onclick=()=>openSheet(null);
+$("add").onclick=$("add2").onclick=()=>openSheet(null);
 $("cancel").onclick=closeSheet;
 $("sheetbg").addEventListener("click",e=>{ if(e.target===$("sheetbg")) closeSheet(); });
 $("del").onclick=()=>$("delconfirm").hidden=false;

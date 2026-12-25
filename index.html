@@ -169,14 +169,41 @@ summary{cursor:pointer;font-weight:600}
 @media (min-width:900px) and (any-pointer:fine){
   .d-only{display:revert}
   .m-only,#add{display:none}
-  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);column-gap:32px;align-items:start;max-width:1280px;margin:0 auto;padding:32px 40px 48px}
-  .wrap{max-width:none;margin:0;width:100%;gap:18px}
-  .gate{grid-column:1/-1;width:420px}
-  h1{font-size:32px}
-  .today{font-size:15px}
-  .bar{font-size:14.5px;gap:8px;--h:40px}
-  .bar .tabs button{padding:0 16px}
-  .bar .new{display:inline-flex;padding:0 18px}
+  /* --f is de basismaat en groeit mee met het scherm; bijna alles hieronder is daarvan afgeleid (em) */
+  :root{--f:clamp(17px,.35vw + 13.5px,24px);--r:18px}
+  body{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,31vw,720px);column-gap:clamp(28px,2.5vw,56px);align-items:start;max-width:2200px;margin:0 auto;padding:clamp(32px,2.6vw,60px) clamp(36px,3.5vw,88px) 60px;font-size:var(--f)}
+  .wrap{max-width:none;margin:0;width:100%;gap:1.3em}
+  .gate{grid-column:1/-1;width:30em;max-width:none;padding:2em}
+  .gate h2{font-size:1.7em}
+  h1{font-size:2.4em}
+  .today{font-size:1.05em}
+  .bar{font-size:1em;gap:.6em;--h:2.9em}
+  .bar .tabs button{padding:0 1.2em}
+  .bar .new{display:inline-flex;padding:0 1.4em;font-weight:600}
+  .ico{width:1.45em;height:1.45em}
+  .resort,.tip,.nlp,.clist .cempty,.log,.facts dt,.field label,.comments h4,#dempty dl{font-size:.9em}
+  .status,.importrow .btn,.tip .btn{font-size:.9em}
+  .importrow.status,.tip{font-size:1em}
+  .tip{padding:1em 1.2em}
+  details{padding:1em 1.2em}
+  summary{font-size:1em}
+  .empty{padding:2.2em}
+  .btn{padding:.6em 1.1em}
+  .iconbtn{padding:0}
+  .meta,.clist .chead,.clist .cdel{font-size:.85em}
+  .clist .cdel{font-size:1em}
+  .chip{padding:.25em .8em}
+  .facts{font-size:1em;gap:.75em 1.3em}
+  .clist .ctext{font-size:1em}
+  .clist li{padding:.7em .9em}
+  .sheet h3{font-size:1.65em}
+  .field{gap:.35em}
+  .field input,.field select,.field textarea,.cform textarea{font-size:1em;padding:.65em .8em}
+  .field textarea{min-height:6em}
+  .cform textarea{min-height:2.9em}
+  .cform .btn{height:2.9em}
+  .toast{font-size:1em;padding:.7em 1.4em}
+  .sheet .iconbtn{width:2.9em;height:2.9em;padding:0}
   .btn,.tabs button,.resort,.chk{transition:background-color .12s,border-color .12s,color .12s}
   .btn:hover{border-color:var(--accent)}
   .btn.primary:hover{filter:brightness(1.1)}
@@ -185,44 +212,47 @@ summary{cursor:pointer;font-weight:600}
   .resort{margin:0 0 0 auto}
   .resort:hover{text-decoration:underline}
   /* regels: alles op één lijn, met een rondje om af te vinken */
-  .task{gap:14px;padding-left:18px;min-height:52px}
-  .task.is-done{padding-right:18px}
-  .task+.task::before{left:54px}
+  .task{gap:1em;padding-left:1.2em;min-height:3.9em}
+  .task.is-done{padding-right:1.2em}
+  .task+.task::before{left:3.7em}
   .task:hover{background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
   .task.sel{background:var(--accent-soft)}
   .task:focus-visible{outline-offset:-2px}
-  .task .title,.task.has-meta .title{padding-block:14px}
+  .task .title,.task.has-meta .title{font-size:1.2em;padding-block:.8em}
   .num{display:none}
-  .chk{display:grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:1.8px solid var(--muted);border-radius:50%;background:none;color:transparent;cursor:pointer}
+  .chk{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;padding:0;border:2px solid var(--muted);border-radius:50%;background:none;color:transparent;cursor:pointer}
+  .chk svg{width:60%;height:60%}
   .chk:hover{border-color:var(--accent);color:var(--accent)}
   .is-done .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .chk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .tj{display:block;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
-  .metar{position:static;flex:none;font-size:13px;gap:14px}
-  .handle{opacity:.35}
+  .tj{display:block;flex:none;font-size:.95em;color:var(--muted);white-space:nowrap}
+  .metar{position:static;flex:none;font-size:.95em;gap:1.2em}
+  .cc svg{width:1.15em;height:1.15em}
+  .handle{opacity:.35;width:2.6em}
+  .handle svg{width:.8em;height:1.2em}
   .task:hover .handle{opacity:.8}
   /* details: vast paneel in plaats van een blad onderin */
-  #detailbg,#dempty{grid-column:2;position:sticky;top:32px}
-  #detailbg{inset:auto;top:32px;background:none;display:block;z-index:1}
-  #detailbg .sheet{animation:none;border:1px solid var(--line);border-radius:var(--r);padding:22px;gap:16px;max-height:calc(100vh - 80px)}
-  #dempty{display:block;border:1px dashed var(--line);border-radius:var(--r);padding:28px 24px;color:var(--muted)}
+  #detailbg,#dempty{grid-column:2;position:sticky;top:clamp(32px,2.6vw,60px)}
+  #detailbg{inset:auto;top:clamp(32px,2.6vw,60px);background:none;display:block;z-index:1}
+  #detailbg .sheet{animation:none;border:1px solid var(--line);border-radius:var(--r);padding:1.6em;gap:1.2em;max-height:calc(100vh - 2*clamp(32px,2.6vw,60px))}
+  #dempty{display:block;border:1px dashed var(--line);border-radius:var(--r);padding:1.6em;color:var(--muted)}
   #dempty p{margin:0 0 14px}
-  #dempty dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px}
+  #dempty dl{display:grid;grid-template-columns:max-content 1fr;gap:.7em 1.1em;margin:0}
   #dempty dd{margin:0}
-  kbd{font:600 12.5px/1 var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 7px}
+  kbd{font:600 .9em/1 var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:.25em .55em}
   #detailbg:not([hidden])~#dempty,#gate:not([hidden])~#dempty{display:none}
   /* formulier en delen: venster in het midden */
   #sheetbg,#sharebg{align-items:center;padding:24px}
-  #sheetbg .sheet,#sharebg .sheet{max-width:560px;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgb(0 0 0 / .3)}
+  #sheetbg .sheet,#sharebg .sheet{max-width:38em;border-radius:20px;padding:1.8em;box-shadow:0 24px 60px rgb(0 0 0 / .3)}
 }
 /* half venster of kleine laptop: smaller paneel en minder gegevens per regel */
 @media (min-width:900px) and (max-width:1149px) and (any-pointer:fine){
-  body{grid-template-columns:minmax(0,1fr) 340px;column-gap:20px;padding:24px 24px 40px}
-  .bar .tabs button{padding:0 11px}
-  .bar .new{padding:0 14px}
+  :root{--f:16px}
+  body{grid-template-columns:minmax(0,1fr) 350px;column-gap:20px;padding-inline:24px}
+  h1{font-size:2.1em}
+  .bar .tabs button,.bar .new{padding:0 .85em}
+  .task .title,.task.has-meta .title{font-size:1.1em}
   .tj{display:none}
-  #detailbg,#dempty{top:24px}
-  #detailbg .sheet{padding:18px;max-height:calc(100vh - 48px)}
 }
 </style>
 </head>
@@ -350,8 +380,9 @@ const FIREBASE_CONFIG = {
 </script>
 <script>
 /* Versienummer: JJ.MM.N  (jaar . maand . zoveelste versie in die maand), bijv. 26.10.2 */
-const APP_VERSION = "26.12.4";
+const APP_VERSION = "26.12.5";
 const VERSIONS = [
+  ["26.12.5","25 dec 2026","Alles groter op een groot scherm; nieuwe versies komen vanzelf door."],
   ["26.12.4","25 dec 2026","Eigen weergave voor grote schermen: details naast de lijst, afvinken met de muis en sneltoetsen."],
   ["26.12.3","25 dec 2026","Het icoon op het iPhone-beginscherm onthoudt je code."],
   ["26.12.2","25 dec 2026","Nieuw icoon en nieuwe titel: Robert To do."],
@@ -864,7 +895,22 @@ $("g-form").addEventListener("submit",e=>{
 
 /* ---------- app-modus: service worker + offline ---------- */
 if("serviceWorker" in navigator && location.protocol!=="file:"){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const sw_=navigator.serviceWorker;
+  /* Nieuwe versie online? Dan ververst de app zichzelf, maar nooit terwijl je iets aan het typen of slepen bent. */
+  let verouderd=false;
+  const ververs=()=>{ if(verouderd && !drag && $("sheetbg").hidden && $("sharebg").hidden && !$("c-text").value.trim()) location.reload(); };
+  sw_.addEventListener("controllerchange",async()=>{
+    // pas kijken als de nieuwe versie helemaal actief is: dan is de opslag van de oude weg
+    const c=sw_.controller;
+    if(c && c.state!=="activated") await new Promise(r=>c.addEventListener("statechange",()=>{ if(c.state==="activated") r(); }));
+    try{ verouderd=!(await caches.has("todo-robert-"+APP_VERSION)); }catch(_){}
+    ververs();
+  });
+  sw_.register("sw.js",{updateViaCache:"none"}).then(r=>{
+    const kijk=()=>{ ververs(); r.update().catch(()=>{}); };
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) kijk(); });
+    setInterval(kijk,30*6e4);
+  }).catch(()=>{});
 }
 function setOnline(){ $("offline").hidden = navigator.onLine !== false; }
 addEventListener("online",setOnline); addEventListener("offline",setOnline); setOnline();

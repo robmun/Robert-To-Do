@@ -2,14 +2,14 @@
    Bewaart de app zodat hij ook zonder internet opent.
    Pas CACHE aan bij elke nieuwe versie van de app.
    Raakt alleen eigen caches aan: To Do Jassie draait op hetzelfde webadres. */
-const CACHE = "todo-robert-26.12.4";
+const CACHE = "todo-robert-26.12.5";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "favicon.png", "icon-192.png", "icon-512.png"];
 const FIREBASE = ["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"];
 const EXTERN = ["www.gstatic.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 /* ---- offline ---- */
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(() =>
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))).then(() =>
     // Firebase meteen meenemen, zodat de app al na de eerste keer openen offline werkt
     Promise.all(FIREBASE.map(u => fetch(u, { mode: "no-cors" }).then(r => c.put(u, r)).catch(() => {}))))).then(() => self.skipWaiting()));
 });
@@ -30,7 +30,8 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        // GitHub Pages laat de browser een pagina 10 minuten bewaren; "no-cache" vraagt altijd of er een nieuwere is
+        const res = await fetch(req.url, { cache: "no-cache" });
         if (res.ok) { const c = await caches.open(CACHE); c.put("index.html", res.clone()); }
         return res;
       } catch (_) {

@@ -1,0 +1,4 @@
+# Bevat de persoonlijke code: nooit op GitHub
+firestore-regels*.txt
+# Persoonlijke gegevens
+*backup*.json

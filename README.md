@@ -1,4 +1,4 @@
-# To Do Robert
+# Robert To do
 
 Persoonlijke to-do-lijst. Een webapp op GitHub Pages die de lijst bewaart in Firebase, zodat telefoon en computer gelijk lopen. Werkt als app op het beginscherm, ook zonder internet. Eén gebruiker, geen meldingen. Gebaseerd op [To Do Jassie](https://github.com/robmun/todo) 26.10.8.
 

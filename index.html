@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>To Do Robert</title>
+<title>Robert To do</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="To Do Robert">
+<meta name="apple-mobile-web-app-title" content="Robert To do">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#edf0f4">
 <meta name="robots" content="noindex">
@@ -164,7 +164,7 @@ summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <div class="gate" id="gate" hidden>
-  <h2>To Do Robert</h2>
+  <h2>Robert To do</h2>
   <p>Voer je persoonlijke code in. Dat hoeft maar één keer per apparaat.</p>
   <form id="g-form" class="field" autocomplete="off">
     <label for="g-code">Code</label>
@@ -175,7 +175,7 @@ summary{cursor:pointer;font-weight:600}
 </div>
 <div class="wrap" id="app">
   <header>
-    <h1>Roberts To Do lijst</h1>
+    <h1>Robert To do</h1>
     <span class="today" id="today"></span>
     <p class="sub" id="summary" hidden></p>
   </header>
@@ -280,8 +280,9 @@ const FIREBASE_CONFIG = {
 </script>
 <script>
 /* Versienummer: JJ.MM.N  (jaar . maand . zoveelste versie in die maand), bijv. 26.10.2 */
-const APP_VERSION = "26.12.1";
+const APP_VERSION = "26.12.2";
 const VERSIONS = [
+  ["26.12.2","25 dec 2026","Nieuw icoon en nieuwe titel: Robert To do."],
   ["26.12.1","25 dec 2026","Eerste persoonlijke versie, gebaseerd op To Do Jassie 26.10.8: één gebruiker, geen meldingen, notities per actie."]
 ];
 const $ = id => document.getElementById(id);
@@ -424,7 +425,7 @@ $("list").addEventListener("keydown",e=>{
 
 /* ---------- delen ---------- */
 function taskText(t){
-  const L=[`To Do Robert: ${t.actie}`];
+  const L=[`Robert To do: ${t.actie}`];
   if(t.deadline) L.push(`Klaar op: ${nl(t.deadline)}`);
   if(t.tijd) L.push(`Benodigde tijd: ${fmtTijd(t.tijd)}`);
   if(t.klaar) L.push(`Afgehandeld: ${nl(t.klaarOp)}`);
@@ -436,7 +437,7 @@ function listText(){
   const done=filter==="klaar";
   const rows=tasks.filter(t=>!!t.klaar===done).sort(done?sortDone:sortOpen);
   const t0=today();
-  const L=[`To Do Robert – ${done?"done":"open acties"} (${rows.length})`,""];
+  const L=[`Robert To do – ${done?"done":"open acties"} (${rows.length})`,""];
   rows.forEach((t,i)=>{
     const extra=[];
     if(!done && t.deadline) extra.push((t.deadline<t0?"te laat, ":"")+"klaar op "+nl(t.deadline));
@@ -783,7 +784,7 @@ $("backup").onclick=async()=>{
   if(!db){ toast("Geen verbinding met de lijst"); return; }
   let log=[];
   try{ const s=await db.collection("log").orderBy("t","desc").limit(500).get(); log=s.docs.map(d=>({id:d.id,...d.data()})); }catch(_){}
-  const data={app:"To Do Robert",versie:APP_VERSION,gemaakt:new Date().toISOString(),tasks:tasks.map(t=>({...t})),notities:notities.map(c=>({...c})),log};
+  const data={app:"Robert To do",versie:APP_VERSION,gemaakt:new Date().toISOString(),tasks:tasks.map(t=>({...t})),notities:notities.map(c=>({...c})),log};
   const name=`todo-robert-backup-${today()}.json`;
   const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
   try{

@@ -15,14 +15,18 @@ Persoonlijke to-do-lijst. Een webapp op GitHub Pages die de lijst bewaart in Fir
 
 ## Installeren
 
-1. **Firebase**: [console](https://console.firebase.google.com) → project **to-do-jasmijn** → **Firestore Database → Regels** → vervang alles door de inhoud van `firestore-regels.txt` → **Publiceren**. Dit bestand bevat ook de regels van To Do Jassie. Publiceer dus altijd het hele bestand, anders stopt die app.
+1. **Firebase** (eigen project, los van To Do Jassie; het gratis Spark-abonnement is genoeg):
+   1. [Console](https://console.firebase.google.com) → **Project toevoegen**. Google Analytics is niet nodig.
+   2. **Firestore Database → Database maken**, locatie in Europa, **productiemodus**.
+   3. **Firestore Database → Regels** → vervang alles door de inhoud van `firestore-regels.txt` → **Publiceren**.
+   4. **Projectinstellingen → Algemeen → Jouw apps** → webapp (`</>`) toevoegen, zonder Hosting. Zet de `firebaseConfig` die je krijgt in `index.html` bij `FIREBASE_CONFIG`. Die gegevens zijn niet geheim.
 2. **GitHub**: **Settings → Pages** → *Deploy from a branch*, branch **main**, map **/(root)** → **Save**.
 3. **iPhone**: open `https://robmun.github.io/robert-to-do/#k=<code>` in Safari → Deel-icoon → **Zet op beginscherm**. Vraagt de app om de code, plak die dan één keer.
 
 ## Goed om te weten
 
 - Er is geen inlog: wie de code heeft, kan de lijst lezen en wijzigen.
-- De app gebruikt hetzelfde Firebase-project als To Do Jassie, maar een eigen lijst met een eigen code. De twee lijsten zien elkaar niet.
+- De app heeft een eigen Firebase-project en deelt geen gegevens met To Do Jassie.
 - Beide apps staan op hetzelfde webadres (`robmun.github.io`). Daarom hebben de opslagnamen in de browser een eigen voorvoegsel (`robert.` en `todo-robert-`). Laat dat zo.
 
 ## Back-up

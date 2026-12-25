@@ -10,7 +10,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#edf0f4">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Op iPhone en iPad geen manifest: dan bewaart "Zet op beginscherm" de volledige link, met de persoonlijke code erin.
+   De app op het beginscherm heeft daar een eigen opslag en zou anders om de code vragen. */
+if(!("standalone" in navigator)) document.write('<link rel="manifest" href="manifest.webmanifest">');
+</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,8 +284,9 @@ const FIREBASE_CONFIG = {
 </script>
 <script>
 /* Versienummer: JJ.MM.N  (jaar . maand . zoveelste versie in die maand), bijv. 26.10.2 */
-const APP_VERSION = "26.12.2";
+const APP_VERSION = "26.12.3";
 const VERSIONS = [
+  ["26.12.3","25 dec 2026","Het icoon op het iPhone-beginscherm onthoudt je code."],
   ["26.12.2","25 dec 2026","Nieuw icoon en nieuwe titel: Robert To do."],
   ["26.12.1","25 dec 2026","Eerste persoonlijke versie, gebaseerd op To Do Jassie 26.10.8: één gebruiker, geen meldingen, notities per actie."]
 ];
@@ -754,6 +759,7 @@ $("g-form").addEventListener("submit",e=>{
 (function connect(){
   if(!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith("PLAK")){ showGate("De app is nog niet gekoppeld aan Firebase. Vul eerst FIREBASE_CONFIG in (zie README)."); $("g-form").hidden=true; return; }
   const code=getCode(); if(!code){ showGate(); return; }
+  if(navigator.standalone===false && !/[#&]k=/.test(location.hash)) history.replaceState(null,"","#k="+code); // zie uitleg bij het manifest
   const fs=firebase.initializeApp(FIREBASE_CONFIG,"todo-robert").firestore(); // eigen naam = eigen offline-opslag, los van To Do Jassie
   try{ fs.enablePersistence({synchronizeTabs:true}).catch(()=>{}); }catch(_){}
   const base=fs.collection("lijsten").doc(code);
